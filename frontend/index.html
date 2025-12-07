@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Vendedores - Villa Esperanza</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gestión de Vendedores Emprendedores</h1>
+        <p>Apoyando el comercio local de Villa Esperanza, El Alto</p>
+    </header>
+
+    <main>
+        <section class="toolbar">
+            <button id="btn-nuevo-producto">Agregar Nuevo Producto</button>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Buscar producto por nombre...">
+            </div>
+        </section>
+
+        <section id="form-container" class="hidden">
+            <form id="producto-form">
+                <input type="hidden" id="producto-id" name="id">
+                <h2>Formulario de Producto</h2>
+                <label for="nombre">Nombre del Producto:</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" name="descripcion"></textarea>
+
+                <label for="precio">Precio (Bs.):</label>
+                <input type="number" id="precio" name="precio" step="0.01" required>
+
+                <label for="stock">Stock:</label>
+                <input type="number" id="stock" name="stock" required>
+
+                <label for="emprendedor">Emprendedor:</label>
+                <select id="emprendedor" name="emprendedor_id" required>
+                    <!-- Opciones de emprendedores se cargarán aquí -->
+                </select>
+
+                <div class="form-buttons">
+                    <button type="submit">Guardar Producto</button>
+                    <button type="button" id="btn-cancelar">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="productos-lista">
+            <h2>Nuestros Productos</h2>
+            <div id="productos-grid" class="grid-container">
+                <!-- Los productos se cargarán aquí dinámicamente -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Desarrollo Comunitario Villa Esperanza</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
