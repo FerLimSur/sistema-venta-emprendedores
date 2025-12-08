@@ -10,43 +10,90 @@
     <header>
         <h1>Sistema de Gestión de Vendedores Emprendedores</h1>
         <p>Apoyando el comercio local de Villa Esperanza, El Alto</p>
+        <nav id="nav-auth" class="auth-links">
+            <a href="#" id="link-login">Iniciar Sesión</a>
+            <a href="#" id="link-register">Registrarse</a>
+        </nav>
+        <div id="user-session" class="hidden">
+            <span id="user-greeting"></span>
+            <button id="btn-logout">Cerrar Sesión</button>
+        </div>
     </header>
 
     <main>
         <section class="toolbar">
-            <button id="btn-nuevo-producto">Agregar Nuevo Producto</button>
+            <button id="btn-nuevo-producto" class="hidden">Agregar Nuevo Producto</button>
             <div class="search-container">
                 <input type="text" id="search-input" placeholder="Buscar producto por nombre...">
             </div>
         </section>
 
-        <section id="form-container" class="hidden">
-            <form id="producto-form">
-                <input type="hidden" id="producto-id" name="id">
-                <h2>Formulario de Producto</h2>
-                <label for="nombre">Nombre del Producto:</label>
-                <input type="text" id="nombre" name="nombre" required>
+        <!-- Modal de Autenticación -->
+        <div id="auth-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <!-- Formulario de Login -->
+                <form id="login-form">
+                    <h2>Iniciar Sesión</h2>
+                    <label for="login-username">Nombre de Usuario:</label>
+                    <input type="text" id="login-username" required>
+                    <label for="login-password">Contraseña:</label>
+                    <input type="password" id="login-password" required>
+                    <button type="submit">Entrar</button>
+                    <p class="form-switch">¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+                </form>
+                <!-- Formulario de Registro -->
+                <form id="register-form" class="hidden">
+                    <h2>Registro de Emprendedor</h2>
+                    <label for="reg-username">Nombre de Usuario:</label>
+                    <input type="text" id="reg-username" required>
+                    <label for="reg-password">Contraseña:</label>
+                    <input type="password" id="reg-password" required>
+                    <label for="reg-nombre">Nombre:</label>
+                    <input type="text" id="reg-nombre" required>
+                    <label for="reg-apellido">Apellido:</label>
+                    <input type="text" id="reg-apellido" required>
+                    <label for="reg-rubro">Rubro:</label>
+                    <input type="text" id="reg-rubro" placeholder="Ej: Artesanías, Comida" required>
+                    <label for="reg-telefono">Teléfono:</label>
+                    <input type="tel" id="reg-telefono" required>
+                    <label for="reg-email">Email (Opcional):</label>
+                    <input type="email" id="reg-email">
+                    <button type="submit">Registrarse</button>
+                    <p class="form-switch">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+                </form>
+            </div>
+        </div>
 
-                <label for="descripcion">Descripción:</label>
-                <textarea id="descripcion" name="descripcion"></textarea>
+        <!-- Formulario de Producto (ahora en un modal también) -->
+        <div id="producto-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <form id="producto-form" enctype="multipart/form-data">
+                    <input type="hidden" id="producto-id" name="id">
+                    <h2 id="producto-form-title">Formulario de Producto</h2>
+                    <label for="nombre">Nombre del Producto:</label>
+                    <input type="text" id="nombre" name="nombre" required>
 
-                <label for="precio">Precio (Bs.):</label>
-                <input type="number" id="precio" name="precio" step="0.01" required>
+                    <label for="descripcion">Descripción:</label>
+                    <textarea id="descripcion" name="descripcion"></textarea>
 
-                <label for="stock">Stock:</label>
-                <input type="number" id="stock" name="stock" required>
+                    <label for="precio">Precio (Bs.):</label>
+                    <input type="number" id="precio" name="precio" step="0.01" required>
 
-                <label for="emprendedor">Emprendedor:</label>
-                <select id="emprendedor" name="emprendedor_id" required>
-                    <!-- Opciones de emprendedores se cargarán aquí -->
-                </select>
+                    <label for="stock">Stock:</label>
+                    <input type="number" id="stock" name="stock" required>
 
-                <div class="form-buttons">
-                    <button type="submit">Guardar Producto</button>
-                    <button type="button" id="btn-cancelar">Cancelar</button>
-                </div>
-            </form>
-        </section>
+                    <label for="imagen">Imagen del Producto:</label>
+                    <input type="file" id="imagen" name="imagen" accept="image/jpeg, image/png">
+                    <img id="imagen-preview" src="#" alt="Vista previa de la imagen" class="hidden"/>
+
+                    <div class="form-buttons">
+                        <button type="submit">Guardar Producto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
         <section id="productos-lista">
             <h2>Nuestros Productos</h2>
@@ -57,7 +104,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2023 Desarrollo Comunitario Villa Esperanza</p>
+        <p>&copy; 2024 Desarrollo Comunitario Villa Esperanza</p>
     </footer>
 
     <script src="js/main.js"></script>
